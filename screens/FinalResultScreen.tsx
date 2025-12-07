@@ -16,7 +16,7 @@ export default function FinalResultScreen() {
     <SafeAreaView style={styles.container}>
       <View style={styles.content}>
         <Text style={[styles.title, success ? styles.successText : styles.failText]}>
-          {success ? '✅ Success!' : '❌ Failed'}
+          {success ? '✅ Success!' : '❌ Danger Detected!'}
         </Text>
         {message && <Text style={styles.message}>{message}</Text>}
 

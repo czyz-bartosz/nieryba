@@ -53,8 +53,8 @@ const handleFinish = () => {
   navigation.navigate('FinalResultScreen', {
     success,
     message: success
-      ? 'Tekst zawiera poprawny URL z pierwszego kroku!'
-      : 'Tekst nie zawiera poprawnego URL.',
+      ? 'Strona jest bezpieczna!'
+      : 'Uwaga! Wykryto potencjalne zagrożenie na stronie.',
   });
 };
 
