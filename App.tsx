@@ -15,7 +15,7 @@ export default function App() {
     <NavigationContainer>
       <Stack.Navigator>
         <Stack.Screen name="Home" component={HomeScreen} />
-        <Stack.Screen name="OcrLinkScreen" component={OcrLinkScreen} />
+        <Stack.Screen name="LinkScreen" component={OcrLinkScreen} />
         <Stack.Screen name="StepsScreen" component={StepsScreen} />
         <Stack.Screen name="FinalStepScreen" component={FinalStepScreen} />
         <Stack.Screen name="FinalResultScreen" component={FinalResultScreen} />

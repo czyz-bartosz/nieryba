@@ -159,13 +159,13 @@ return (
     >
       <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
         <View style={styles.wrapper}>
-          <ImagePickerButtons
+          {/* <ImagePickerButtons
             onPickImage={handleImagePick}
             onTakePhoto={handleCameraCapture}
             isLoading={isLoading}
-          />
-          <ImagePreview imageUri={imageUri} />
-          <TextResults result={result} isLoading={isLoading} />
+          /> */}
+          {/* <ImagePreview imageUri={imageUri} /> */}
+          {/* <TextResults result={result} isLoading={isLoading} /> */}
           <UrlInput
             url={url}
             setUrl={(text) => {
@@ -175,8 +175,10 @@ return (
             urlError={urlError}
             onNext={() => {return url && !urlError && navigation.navigate('StepsScreen', {
   steps: [
-    { image: require('../assets/step1.png'), description: 'Step 1: Do this' },
-    { image: require('../assets/step2.png'), description: 'Step 2: Do that' },
+    { image: require('../assets/step3.jpg'), description: 'Step 1: Click page info' },
+    { image: require('../assets/step4.jpg'), description: 'Step 2: Click connection is secure' },
+    { image: require('../assets/step5.jpg'), description: 'Step 3: Click certificate information' },
+    { image: require('../assets/step6.jpg'), description: 'Step 4: Make a screenshot of selected information' },
   ],
   finalScreen: 'FinalStepScreen',
   url: url,

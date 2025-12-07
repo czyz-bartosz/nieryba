@@ -119,9 +119,9 @@ const handleFinish = () => {
             <TouchableOpacity style={styles.button} onPress={handleImagePick}>
               <Text style={styles.buttonText}>Pick Image</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={styles.button} onPress={handleCameraCapture}>
+            {/* <TouchableOpacity style={styles.button} onPress={handleCameraCapture}>
               <Text style={styles.buttonText}>Take Photo</Text>
-            </TouchableOpacity>
+            </TouchableOpacity> */}
           </View>
 
           <View style={styles.previewContainer}>

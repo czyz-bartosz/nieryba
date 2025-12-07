@@ -11,7 +11,7 @@ interface Props {
 export default function UrlInput({ url, setUrl, urlError, onNext }: Props) {
   return (
     <View style={styles.urlContainer}>
-      <Text style={styles.label}>URL to check:</Text>
+      <Text style={styles.label}>Paste the URL:</Text>
       <TextInput
         style={[styles.input, urlError ? styles.inputError : null]}
         placeholder="example.com"

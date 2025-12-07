@@ -9,10 +9,10 @@ export default function HomeScreen() {
     // Przekierowanie do StepsScreen
     navigation.navigate('StepsScreen', {
   steps: [
-    { image: require('../assets/step1.png'), description: 'Step 1: Do this' },
-    { image: require('../assets/step2.png'), description: 'Step 2: Do that' },
+    { image: require('../assets/step1.jpg'), description: 'Step 1: Click on the URL' },
+    { image: require('../assets/step2.jpg'), description: 'Step 2: Copy' },
   ],
-  finalScreen: 'OcrLinkScreen',
+  finalScreen: 'LinkScreen',
   url: '',
 })
   };
@@ -20,7 +20,8 @@ export default function HomeScreen() {
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.wrapper}>
-        <Text style={styles.title}>Welcome to the App</Text>
+        <Text style={styles.title}>Ja NieRyba!</Text>
+        <Text style={styles.title}>by złapać się na phishing</Text>
         <TouchableOpacity style={styles.button} onPress={handleStart}>
           <Text style={styles.buttonText}>Start</Text>
         </TouchableOpacity>

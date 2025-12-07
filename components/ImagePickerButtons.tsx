@@ -17,13 +17,13 @@ export default function ImagePickerButtons({ onPickImage, onTakePhoto, isLoading
       >
         <Text style={styles.buttonText}>Pick Image</Text>
       </TouchableOpacity>
-      <TouchableOpacity
+      {/* <TouchableOpacity
         style={[styles.button, isLoading && styles.disabledButton]}
         onPress={onTakePhoto}
         disabled={isLoading}
       >
         <Text style={styles.buttonText}>Take Photo</Text>
-      </TouchableOpacity>
+      </TouchableOpacity> */}
     </View>
   );
 }
