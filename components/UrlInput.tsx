@@ -9,23 +9,13 @@ interface Props {
 }
 
 export default function UrlInput({ url, setUrl, urlError, onNext }: Props) {
-  const extractDomain = (inputUrl: string) => {
-    try {
-      const urlWithProtocol = inputUrl.startsWith('http') ? inputUrl : `https://${inputUrl}`;
-      const urlObj = new URL(urlWithProtocol);
-      return urlObj.hostname.replace(/^www\./, '');
-    } catch {
-      return '';
-    }
-  };
-
   return (
     <View style={styles.urlContainer}>
-      <Text style={styles.label}>Detected URL:</Text>
+      <Text style={styles.label}>URL to check:</Text>
       <TextInput
         style={[styles.input, urlError ? styles.inputError : null]}
         placeholder="example.com"
-        value={extractDomain(url)}
+        value={url}
         onChangeText={setUrl}
         autoCapitalize="none"
         autoCorrect={false}

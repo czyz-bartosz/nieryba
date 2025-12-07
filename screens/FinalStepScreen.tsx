@@ -22,13 +22,13 @@ import {
   requestMediaLibraryPermissionsAsync,
 } from 'expo-image-picker';
 import { extractTextFromImage, isSupported } from 'expo-text-extractor';
+import { fingerprintMap } from '../mapa';
 
 export default function FinalStepScreen() {
   const navigation = useNavigation();
   const route = useRoute();
   const { url: firstScreenUrl } = route.params as { url: string };
   const [imageUri, setImageUri] = useState<string>();
-  const [textResult, setTextResult] = useState<string[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [cameraPermission, setCameraPermission] = useState<PermissionStatus | null>(null);
   const [galleryPermission, setGalleryPermission] = useState<PermissionStatus | null>(null);
@@ -47,8 +47,9 @@ export default function FinalStepScreen() {
   }, []);
   // funkcja porównująca po wciśnięciu Finish
 const handleFinish = () => {
-  const domain = firstScreenUrl.replace(/^https?:\/\//, '').replace(/^www\./, '');
-  const success = extractedText.toLowerCase().includes(domain.toLowerCase());
+  console.log('First screen URL:', firstScreenUrl);
+  console.log('Extracted text:', extractedText);
+  const success = fingerprintMap[firstScreenUrl.toLowerCase()].toLowerCase() === extractedText.toLowerCase();
   navigation.navigate('FinalResultScreen', {
     success,
     message: success
@@ -61,13 +62,11 @@ const handleFinish = () => {
     if (!uri) return;
     setImageUri(uri);
     setIsLoading(true);
-    setTextResult([]);
 
     if (isSupported) {
       try {
         const extracted = await extractTextFromImage(uri);
-        setTextResult(extracted);
-        setExtractedText(extracted.join('\n'));
+        setExtractedText(extracted.join('').replace(/ +/g, '').replace(/[\r\n]+/g, '').replaceAll("O", "0").toLowerCase());
       } catch (error) {
         if (error instanceof Error) Alert.alert('Text Extraction Error', error.message);
       } finally {
@@ -86,7 +85,7 @@ const handleFinish = () => {
         setGalleryPermission(status);
         if (status !== PermissionStatus.GRANTED) return;
       }
-      const result = await launchImageLibraryAsync({ mediaTypes: ['images'], quality: 1 });
+      const result = await launchImageLibraryAsync({ mediaTypes: ['images'], allowsEditing: true, quality: 1 });
       if (!result.canceled) processImage(result.assets?.[0]?.uri);
     } catch (error) {
       if (error instanceof Error) Alert.alert('Image Pick Error', error.message);
@@ -100,7 +99,7 @@ const handleFinish = () => {
         setCameraPermission(status);
         if (status !== PermissionStatus.GRANTED) return;
       }
-      const result = await launchCameraAsync({ mediaTypes: ['images'], quality: 1 });
+      const result = await launchCameraAsync({ mediaTypes: ['images'], allowsEditing: true, quality: 1 });
       if (!result.canceled) processImage(result.assets?.[0]?.uri);
     } catch (error) {
       if (error instanceof Error) Alert.alert('Camera Error', error.message);

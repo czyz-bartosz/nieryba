@@ -3,26 +3,27 @@ import { View, Text, Image, TouchableOpacity, StyleSheet, SafeAreaView } from 'r
 import { useNavigation, useRoute } from '@react-navigation/native';
 
 interface Step {
-  image: string;
+  image: any; // require(...) lub URL
   description: string;
 }
 
-const steps: Step[] = [
-  { image: require('../assets/step1.png'), description: 'Step 1: Do this first' },
-  { image: require('../assets/step2.png'), description: 'Step 2: Then do that' },
-  { image: require('../assets/step3.png'), description: 'Step 3: Continue with this' },
-];
+interface RouteParams {
+  steps: Step[];
+  finalScreen?: string; // opcjonalny ekran końcowy
+  url?: string;         // dowolne dodatkowe dane
+}
 
 export default function StepsScreen() {
   const navigation = useNavigation();
-  const [currentStep, setCurrentStep] = useState(0);
   const route = useRoute();
-  const { url } = route.params as { url: string };
+  const { steps, finalScreen, url } = route.params as RouteParams;
+  const [currentStep, setCurrentStep] = useState(0);
+
   const nextStep = () => {
     if (currentStep < steps.length - 1) {
       setCurrentStep(currentStep + 1);
-    } else {
-      navigation.navigate('FinalStepScreen', { url }); // ostatni krok
+    } else if (finalScreen) {
+      navigation.navigate(finalScreen, { url });
     }
   };
 
